@@ -6,6 +6,45 @@ A visual web interface built on top of [Andrej Karpathy's microgpt](https://karp
 
 ---
 
+## Screenshots
+
+### ① Load — pick a dataset or paste your own
+![Load tab](screenshots/screenshot-load.png)
+Two preset datasets built in. Or paste any plain-text list of documents and the model will learn from it.
+
+---
+
+### ② Train — watch the pipeline animate live
+![Train tab idle](screenshots/screenshot-train.png)
+Before training starts every node is idle (grey). Hit Start and they light up one by one as each stage runs.
+
+![Train tab running](screenshots/screenshot-train-live.png)
+During training the active node pulses blue; completed nodes turn green. The header badge tracks the current stage in real time.
+
+---
+
+### ② Train — click any node for a live explanation
+
+**Tokenizer node** — shows the actual document being processed this step, its character→ID mapping, and the full vocabulary table.
+![Tokenizer detail](screenshots/screenshot-node-tokenizer.png)
+
+**GPT Forward node** — shows token + position embedding vectors, the full 16→64→16 MLP node diagram with all weights, the attention Q/K/V equations, and the live top-5 predicted next tokens with probabilities.
+![GPT Forward detail](screenshots/screenshot-node-forward.png)
+
+---
+
+### ③ Report — loss curve with overlays + mid-training samples
+![Report tab](screenshots/screenshot-report-overlays.png)
+The loss curve updates every 5 steps. Toggle the amber **Trendline** (linear regression) and green **Moving avg** overlays to see the signal through the noise. Every 100 steps the model generates 5 sample names so you can watch coherence improve over time.
+
+---
+
+### ④ Infer — generate and compare across training stages
+![Infer tab](screenshots/screenshot-infer.png)
+Each generation is stamped with its run ID, training step, loss at that moment, temperature, and timestamp. Useful for comparing how much better the outputs get as training progresses.
+
+---
+
 ## Why I built this
 
 I came across Karpathy's microgpt in early 2026 and it stopped me cold. 200 lines. No dependencies. A complete GPT — tokenizer, autograd engine, transformer architecture, Adam optimizer, training loop, inference — all of it, in a single file you can read in one sitting.
